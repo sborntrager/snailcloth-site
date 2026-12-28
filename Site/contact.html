@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact — Snail Cloth</title>
+  <meta name="description" content="Contact Snail Cloth — Slow is the new fast." />
+  <link rel="stylesheet" href="Assets/styles.css?v=contact-1" />
+</head>
+
+<body class="theme-title">
+
+  <!-- ================= HEADER (same as home) ================= -->
+  <header class="site-header site-header--overlay">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Snail Cloth home">
+        <img class="brand-logo" src="Assets/logo.png" alt="Snail Cloth logo">
+      </a>
+
+      <!-- ================= Navigation Desktop ================= -->
+		
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+  <span class="nav-toggle-bar"></span>
+  <span class="nav-toggle-bar"></span>
+  <span class="nav-toggle-bar"></span>
+</button>
+
+<nav class="nav" aria-label="Primary">
+  <a class="nav-link is-active" href="index.html">Home</a>
+  <a class="nav-link" href="drops.html">Drops</a>
+  <a class="nav-link" href="about.html">About</a>
+  <a class="nav-link is-active" href="contact.html">Contact</a>
+</nav>
+
+<!-- Mobile menu panel -->
+<nav class="mobile-menu" id="mobileMenu" aria-label="Mobile Primary">
+  <a class="mobile-link is-active" href="index.html">Home</a>
+  <a class="mobile-link" href="drops.html">Drops</a>
+  <a class="mobile-link" href="about.html">About</a>
+  <a class="mobile-link" href="contact.html">Contact</a>
+</nav>
+		
+		<!-- Navigation End -->
+
+      <a class="btn btn-primary" href="index.html#notify">Notify me</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ================= TITLE SEQUENCE HERO (CONTACT) ================= -->
+    <section class="title-seq" aria-label="Contact">
+      <div class="title-bg" aria-hidden="true"></div>
+
+      <div class="title-wrap">
+        <div class="title-topline">
+          <span class="chip">Contact</span>
+          <span class="dot"></span>
+          <span class="chip">Collabs</span>
+          <span class="dot"></span>
+          <span class="chip">Press</span>
+          <span class="dot"></span>
+          <span class="chip">Support</span>
+        </div>
+
+        <h1 class="title">
+          <span class="title-line">CONTACT</span>
+          <span class="title-line title-accent">THE STUDIO</span>
+        </h1>
+
+        <p class="title-sub">
+          If it’s real, send it. If it’s noise, save it.
+        </p>
+
+        <div class="title-actions">
+          <a class="btn btn-primary btn-big" href="#message">Send a message</a>
+          <a class="btn btn-ghost btn-big" href="index.html#notify">Get notified</a>
+        </div>
+
+        <div class="title-credits" aria-hidden="true">
+          <span class="credit">SLOW IS THE NEW FAST</span>
+          <span class="credit">AUSTIN</span>
+          <span class="credit">WORK × CRAFT</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT METHODS ================= -->
+    <section class="act act--light" id="message">
+      <div class="wrap">
+        <header class="act-head">
+          <div>
+            <p class="act-kicker">SIGNAL</p>
+            <h2 class="act-title">SEND IT</h2>
+            <p class="act-sub">Mailto for now. Clean. Direct.</p>
+          </div>
+          <div class="act-stamp" aria-hidden="true">SEND</div>
+        </header>
+
+        <div class="contact-grid">
+          <article class="contact-card">
+            <p class="drop-kicker">EMAIL</p>
+            <h3 class="drop-title">General</h3>
+            <p class="drop-body">Questions, support, or anything that needs a response.</p>
+            <a class="btn btn-primary" href="mailto:contact@snailcloth.com?subject=Snail%20Cloth%20—%20General">Email contact@snailcloth.com</a>
+          </article>
+
+          <article class="contact-card">
+            <p class="drop-kicker">COLLAB</p>
+            <h3 class="drop-title">Artists / Shops</h3>
+            <p class="drop-body">If you have a real idea and a real place for it, pitch it.</p>
+            <a class="btn btn-primary" href="mailto:contact@snailcloth.com?subject=Snail%20Cloth%20—%20Collab">Send a collab pitch</a>
+          </article>
+
+          <article class="contact-card">
+            <p class="drop-kicker">PRESS</p>
+            <h3 class="drop-title">Media</h3>
+            <p class="drop-body">Features, interviews, local spotlights, or event requests.</p>
+            <a class="btn btn-primary" href="mailto:contact@snailcloth.com?subject=Snail%20Cloth%20—%20Press">Press inquiry</a>
+          </article>
+
+          <article class="contact-card">
+            <p class="drop-kicker">DROPS</p>
+            <h3 class="drop-title">Notifications</h3>
+            <p class="drop-body">Drops aren’t scheduled. If you want the signal, get on the list.</p>
+            <a class="btn btn-ghost" href="index.html#notify">Join notify list</a>
+          </article>
+        </div>
+
+        <div class="drops-note">
+          <p class="drops-note-title">Contact rule</p>
+          <p class="drops-note-body">
+            Keep it direct. Keep it grounded.
+            <span class="drops-note-strong">Slow is the new fast.</span>
+          </p>
+        </div>
+
+        <footer class="site-footer">
+          © <span id="year"></span> Snail Cloth
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal CSS additions needed for this page -->
+  <style>
+    /* Contact layout uses the same card system as Drops */
+    .contact-grid{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .contact-card{
+      border: 1px solid rgba(42,42,42,0.18);
+      border-radius: 18px;
+      background: rgba(255,255,255,0.40);
+      box-shadow: 0 12px 34px rgba(0,0,0,0.14);
+      padding: 16px;
+    }
+    @media (max-width: 960px){
+      .contact-grid{ grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+<!-- Navigation for mobile -->
+	<script>
+  (function () {
+    const header = document.querySelector(".site-header");
+    const toggle = document.querySelector(".nav-toggle");
+    const menu = document.getElementById("mobileMenu");
+
+    if (!header || !toggle || !menu) return;
+
+    function closeMenu(){
+      header.classList.remove("is-menu-open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Open menu");
+    }
+
+    toggle.addEventListener("click", () => {
+      const isOpen = header.classList.toggle("is-menu-open");
+      toggle.setAttribute("aria-expanded", String(isOpen));
+      toggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+    });
+
+    // Close when a link is clicked
+    menu.addEventListener("click", (e) => {
+      if (e.target && e.target.matches("a")) closeMenu();
+    });
+
+    // Close on Escape
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeMenu();
+    });
+  })();
+</script>
+</body>
+</html>
+
