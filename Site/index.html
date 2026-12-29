@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Snail Cloth</title>
-<meta name="description" content="Loud T-shirts printed with old public domain art. Slow is the new fast.">
-<meta name="claude:search" content="The Snail Cloth website, a T-shirt shop built on vintage public domain art. A jazz-age dancer in a striped dress fills the screen; visitors scroll through the dress, open a full-screen menu, see the shirt, read the story and find contact details. Red, white, black and yellow poster style.">
+<meta name="description" content="Loud T-shirts printed with old magazine art. Slow is the new fast.">
+<meta name="claude:search" content="The Snail Cloth website, a T-shirt shop built on vintage magazine covers. Visitors scroll through a jazz-age dancer’s striped dress and on through moving worlds for the Ginger, Spicy and Saucy Stories covers, then open each shirt to buy it. Loud poster colors and hand-drawn lettering.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="Assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,34 +25,26 @@
   <div class="track"><div class="stage">
     <h2 class="say"><span>Old ink.</span><span>Loud</span><span>shirts.</span></h2>
     <section class="shop">
-      <div data-tee></div>
-      <div><h2>Wear the whole dress.</h2><p>She sold for 25¢ on a magazine cover in the 1920s. Now she’s $30 on a shirt.</p><a class="btn big" href="#shirt">See the shirt</a></div>
+      <div data-tee="jazza"></div>
+      <div><h2>Wear the whole dress.</h2><p>She sold for 25¢ on a magazine cover in the 1920s. Now she’s $30 on a shirt.</p><a class="btn big" href="#jazza">See the shirt</a></div>
     </section>
-    <section class="end"><p>Everything we print was drawn long ago and belongs to everyone. We just turn it up.</p><div class="row"><a class="btn" href="#shirt">See the shirt</a><a class="btn pale" href="#story">Read the story</a></div></section>
+    <section class="scene" data-scene="ginger"><canvas aria-hidden="true"></canvas><div class="card"><h2>Let it ring.</h2><p>Piquant, pungent, peppery, pleasing. It says so right on the cover.</p><a class="btn" href="#ginger">See Ginger, $30</a></div></section>
+    <section class="scene" data-scene="spicy"><canvas aria-hidden="true"></canvas><div class="card"><h2>Mow in heels.</h2><p>The grass never stood a chance.</p><a class="btn" href="#spicy">See Spicy, $30</a></div></section>
+    <section class="scene" data-scene="saucy"><canvas aria-hidden="true"></canvas><div class="card"><h2>Three’s a crowd.</h2><p>Framed since August 1, 1922, and still giving you that look.</p><a class="btn" href="#saucy">See Saucy, $30</a></div></section>
+    <section class="end"><h2>Pick your trouble.</h2><div class="line"></div></section>
   </div></div>
 </main>
 
-<main id="shirt" data-page="Jazza Ka Jazza shirt" hidden>
+<main id="shirts" data-page="The shirts" hidden><h1 class="unseen">The shirts</h1><div class="panels"></div></main>
+
+
+<main id="shirt" hidden>
   <section class="buy">
-    <div class="hang" data-tee></div>
-    <div class="info">
-      <h1>Jazza Ka Jazza</h1>
-      <p class="price">$30</p>
-      <p>A 1920s magazine cover, printed big on a white T-shirt. The feathers, the garter, the 25¢ and all.</p>
-      <p>This one hasn’t dropped yet. Leave your details and we’ll tell you the moment it does.</p>
-      <a class="btn big" data-notify>Tell me when it drops</a>
-    </div>
+    <div class="hang"></div>
+    <div class="info"><h1></h1><p class="price"></p><p class="about"></p><div class="act"></div></div>
   </section>
-  <section class="close" aria-label="Details of the print" tabindex="0">
-    <figure style="background:#fff"><div class="crop" data-crop="dancer .43 .15 4.2" style="width:140%"></div><figcaption>The look</figcaption></figure>
-    <figure style="background:var(--sun)"><div class="crop stomp" data-crop="dancer .30 .93 4.8" style="width:135%"></div><figcaption>The shoe</figcaption></figure>
-    <figure style="background:#fff"><div class="crop" data-crop="dancer .27 .127 3.7" style="width:130%"></div><figcaption>The feathers</figcaption></figure>
-    <figure style="background:var(--sun)"><img src="Assets/art/price.webp" alt=""><figcaption>The price, then</figcaption></figure>
-  </section>
-  <section class="cover">
-    <img src="Assets/art/poster.webp" alt="Magazine cover lettered Burlesque of the Rubicon, Cap’n Joey’s Jazza-Ka-Jazza, 25¢, Maytime. A dancer in a plumed hat kicks under a swirling striped dress.">
-    <div><h2>Where she’s from</h2><p>She danced across the front of Cap’n Joey’s Jazza-Ka-Jazza, a magazine from the jazz age. Somebody drew every one of those stripes by hand.</p><a class="btn" href="#story">Read the story</a></div>
-  </section>
+  <section class="close" aria-label="Details of the print" tabindex="0"></section>
+  <section class="cover"><img alt=""><div><h2></h2><p></p><a class="btn" href="#shirts">See all the shirts</a></div></section>
 </main>
 
 <main id="story" data-page="The story" hidden>
@@ -66,17 +58,17 @@
     <div style="background:#000;color:#fff"><h2>Clean</h2><p>We lift the art off old paper and sharpen the ink. The drawing stays the drawing.</p></div>
     <div style="background:var(--sun)"><h2>Print</h2><p>We put it on a shirt, as big as it will go.</p></div>
   </section>
-  <section class="shout slow"><h2><span>Slow is</span><span>the new</span><span>fast.</span></h2><p>A hundred years in a drawer is a good test. New designs drop when they’re ready.</p><a class="btn big" href="#shirt">See the shirt</a></section>
+  <section class="shout slow"><h2><span>Slow is</span><span>the new</span><span>fast.</span></h2><p>A hundred years in a drawer is a good test. New designs arrive when they’re ready.</p><a class="btn big" href="#shirts">See the shirts</a></section>
 </main>
 
 <main id="contact" data-page="Contact" hidden>
-  <section class="write"><h1>Say it loud.</h1><p>Questions, press, collaborations, or a great old picture we should print. It all goes to one place.</p><a class="btn big" href="mailto:contact@snailcloth.com">contact@snailcloth.com</a><a class="btn pale" data-notify>Tell me when a shirt drops</a></section>
+  <section class="write"><h1>Say it loud.</h1><p>Questions, press, collaborations, or a great old picture we should print. It all goes to one place.</p><a class="btn big" href="mailto:contact@snailcloth.com">contact@snailcloth.com</a><a class="btn pale" href="#shirts">See the shirts</a></section>
 </main>
 
-<footer><p>© <span id="year">2026</span> Snail Cloth</p><nav aria-label="Footer"><a href="#shirt">The shirt</a><a href="#story">The story</a><a href="#contact">Contact</a></nav></footer>
+<footer><p>© <span id="year">2026</span> Snail Cloth</p><nav aria-label="Footer"><a href="#shirts">The shirts</a><a href="#story">The story</a><a href="#contact">Contact</a></nav></footer>
 
 <dialog id="menu" aria-label="Menu"><button class="btn" data-close>Close</button>
-  <nav><a href="#home">Home</a><a href="#shirt">The shirt</a><a href="#story">The story</a><a href="#contact">Contact</a></nav></dialog>
+  <nav><a href="#home">Home</a><a href="#shirts">The shirts</a><a href="#story">The story</a><a href="#contact">Contact</a></nav></dialog>
 
 <script src="Assets/site.js"></script>
 </body>
