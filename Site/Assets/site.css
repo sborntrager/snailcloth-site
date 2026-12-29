@@ -21,6 +21,9 @@ button{cursor:pointer}
 header{position:fixed;z-index:10;inset:0 0 auto;display:flex;justify-content:space-between;padding:16px;pointer-events:none}
 header>*{pointer-events:auto}
 [data-at=home] header .home{visibility:hidden}
+[data-at=shirts] header .sun{display:none}
+.btn.sun{background:#fff;color:#000}
+.btn.sun:hover{background:var(--red);color:#fff}
 
 /* the dancer and her endless dress, behind the home and contact pages */
 #world{position:fixed;inset:0;overflow:hidden;background:var(--red)}
@@ -31,7 +34,7 @@ header>*{pointer-events:auto}
 #world .b{left:3vw;top:calc(14vh + .92em)}
 main{position:relative}
 
-#home .track{height:1180vh}
+#home .track{height:850vh}
 #home .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .say{position:absolute;inset:0;display:grid;place-content:center;padding:5vw;visibility:hidden;font-size:min(17vw,29vh);line-height:.86;color:#fff}
 .say span{display:block}
@@ -131,6 +134,8 @@ footer p{align-self:center}
 @keyframes page{from{clip-path:circle(0 at var(--x,50%) var(--y,50%))}to{clip-path:circle(150vmax at var(--x,50%) var(--y,50%))}}
 
 @media (max-width:760px){
+  header{padding:12px}
+  header .btn{padding:0 13px;font-size:17px}
   #world .name{font-size:min(32vw,21vh)}
   #world .a{top:88px}
   #world .b{left:auto;right:3vw;top:auto;bottom:24px}

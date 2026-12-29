@@ -102,12 +102,12 @@ void main(){
   gl_FragColor=vec4(col*al,al);
 }`;
 const bits = {};
-const loadArt = n => bits[n] ||= fetch(file(n)).then(r => r.blob()).then(b => createImageBitmap(b, { premultiplyAlpha: 'premultiply', resizeWidth: 2048, resizeHeight: 2048, resizeQuality: 'high' }));
+const loadArt = n => bits[n] ||= fetch(file(n)).then(r => r.blob()).then(b => createImageBitmap(b, { premultiplyAlpha: 'premultiply', resizeWidth: 2048, resizeHeight: 2048, resizeQuality: 'high' }).catch(() => createImageBitmap(b)));
 class Layer {
   constructor(cv, frag, textured) {
     this.cv = cv; this.ready = !textured;
     const gl = this.gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
-    if (!gl) return;
+    if (!gl) { if (textured) cv.style.background = `url(${file(textured)}) center / contain no-repeat`; return; }
     gl.getExtension('OES_standard_derivatives');
     const pr = this.pr = gl.createProgram();
     for (const [ty, src] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, frag]]) {
@@ -190,6 +190,7 @@ const names = $$('.name span', world);
 const HOLD = 34;                    /* how far she grows when you fall into the dress */
 const STRIPE = [-.335, .12];        /* the red stripe you fall into, measured from her waist */
 /* the home page is one long scroll, measured in screens */
+const PACE = 1.42;   /* higher = less scrolling between shirts; keep .track in site.css at (10.65 / PACE + 1) screens */
 const home = {
   say: $('.say'), words: $$('.say span'), shop: $('.shop'), end: $('.end'), scenes: {},
   scene(id, on, clip, o) {
@@ -199,7 +200,7 @@ const home = {
     const card = $('.card', el); card.style.transform = `translateY(${(1 - o.card) * 130}%)`; card.style.visibility = o.card > 0 ? 'inherit' : 'hidden';
   },
   frame(t) {
-    const w = innerWidth, h = $('.stage').clientHeight, small = w < 760, u = scrollY / h;
+    const w = innerWidth, h = $('.stage').clientHeight, small = w < 760, u = scrollY / h * PACE;
     const s0 = Math.min(w * (small ? 1.12 : .54), h * (small ? .62 : .92));
     const dive = ease(.25, 1.6, u), size = s0 * Math.pow(HOLD, dive), k = 1 - Math.pow(HOLD, -dive);
     const x = w * (small ? .5 : .7) - k * STRIPE[0] * size, y = h * .47 - k * STRIPE[1] * size, seen = u < 1.7;
@@ -275,4 +276,5 @@ menu.addEventListener('close', kick);
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 addEventListener('hashchange', go); addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick); calm.addEventListener('change', kick);
 show(wanted());
+addEventListener('load', () => ['ginger', 'spicy', 'saucy'].forEach(n => loadArt(n).catch(() => { delete bits[n]; })));
 }
