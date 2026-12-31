@@ -1,0 +1,20 @@
+name: Pages status (temporary, read-only)
+on:
+  push:
+    branches: [claude/pages-status-check]
+permissions:
+  pages: read
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/pages" | jq . || true
+          echo "--- health"
+          gh api -i "repos/$GITHUB_REPOSITORY/pages/health" || true
+          sleep 10
+          gh api -i "repos/$GITHUB_REPOSITORY/pages/health" || true
+          echo "--- health of domain lookups from GitHub's runner"
+          for h in snailcloth.com www.snailcloth.com; do dig +short "$h" A; dig +short "$h" CAA; done
