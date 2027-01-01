@@ -273,6 +273,13 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-close]')) menu.close();
 });
 menu.addEventListener('close', kick);
+/* for anyone whose phone or computer has no mail app behind the address link */
+$('#copy-address').addEventListener('click', async e => {
+  const b = e.currentTarget, link = $('#contact a[href^="mailto:"]');
+  try { await navigator.clipboard.writeText(link.textContent); b.textContent = 'Address copied'; }
+  catch { getSelection().selectAllChildren(link); b.textContent = 'Address selected, now copy it'; }
+  clearTimeout(b.timer); b.timer = setTimeout(() => b.textContent = 'Copy the address', 4000);
+});
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 addEventListener('hashchange', go); addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick); calm.addEventListener('change', kick);
 show(wanted());
