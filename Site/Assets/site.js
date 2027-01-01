@@ -8,23 +8,23 @@ const ease = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 
 /* ---------- the shirts ----------
    buy: paste the shop link between the quotes and the Buy button appears. */
 const SHIRTS = {
-  jazza: { name: 'Jazza Ka Jazza', price: '$30', buy: '', art: 'poster', bg: 'var(--sun)',
-    about: 'A 1920s magazine cover, printed big on a white T-shirt. The feathers, the garter, the 25¢ and all.',
+  jazza: { name: 'Jazza Ka Jazza', price: '$19.99', buy: 'https://shannon-borntrager-shop.fourthwall.com/products/jazzaka-tazza-vintage-burlesque-tee', art: 'poster', bg: 'var(--sun)',
+    about: 'A 1920s magazine cover, printed big on the back of a dark T-shirt. The feathers, the garter, the 25¢ and all.',
     alt: 'Magazine cover lettered Burlesque of the Rubicon, Cap’n Joey’s Jazza-Ka-Jazza, 25¢, Maytime. A dancer in a plumed hat kicks under a swirling striped dress.',
     fromTitle: 'Where she’s from', from: 'She danced across the front of Cap’n Joey’s Jazza-Ka-Jazza, a magazine from the jazz age. Somebody drew every one of those stripes by hand.',
     close: [['The look', 'dancer', .43, .15, 4.2, '#fff'], ['The shoe', 'dancer', .30, .93, 4.8, 'var(--sun)', 'stomp'], ['The feathers', 'dancer', .27, .127, 3.7, '#fff']] },
-  ginger: { name: 'Ginger Stories', price: '$30', buy: '', art: 'ginger', bg: '#ff9ec4',
-    about: 'Gold satin, a velvet sofa and a telephone she has no plans to answer. The June cover, printed big on a white T-shirt.',
+  ginger: { name: 'Ginger Stories', price: '$19.99', buy: 'https://shannon-borntrager-shop.fourthwall.com/products/ginger-stories-june-vintage-magazine-tee', art: 'ginger', bg: '#ff9ec4',
+    about: 'Gold satin, a velvet sofa and a telephone she has no plans to answer. The June cover, printed big on the back of a dark T-shirt.',
     alt: 'Ginger Stories magazine cover, June, 25¢. A woman with red curls sits on a blue sofa, looking over her shoulder at a telephone.',
     fromTitle: 'Ginger will be preserved', from: 'That’s the promise at the bottom of the cover. We’re keeping it. She fronted the June issue of Ginger Stories, which cost a quarter.',
     close: [['The look', 'ginger', .42, .25, 3.6, '#ff9ec4'], ['The phone', 'ginger', .13, .49, 4.4, '#fff', 'ring'], ['The shoe', 'ginger', .79, .925, 4.6, '#ff9ec4', 'stomp']] },
-  spicy: { name: 'Spicy Stories', price: '$30', buy: '', art: 'spicy', bg: 'var(--sun)',
-    about: 'Gingham, black heels and a push mower. The September cover, printed big on a white T-shirt.',
+  spicy: { name: 'Spicy Stories', price: '$19.99', buy: 'https://shannon-borntrager-shop.fourthwall.com/products/spicy-stories-september-vintage-pinup-tee', art: 'spicy', bg: 'var(--sun)',
+    about: 'Gingham, black heels and a push mower. The September cover, printed big on the back of a dark T-shirt.',
     alt: 'Spicy Stories magazine cover, September, 25 cents. A laughing blonde woman in red gingham rides a push lawn mower in black heels.',
     fromTitle: 'Yard work, but make it Spicy', from: 'The September issue of Spicy Stories cost 25 cents and put its writers’ names on the front. She got the mower.',
     close: [['The laugh', 'spicy', .56, .21, 4.2, 'var(--sun)'], ['The mower', 'spicy', .30, .89, 3.4, '#fff', 'ring'], ['The bow', 'spicy', .37, .225, 5, 'var(--sun)', 'ring']] },
-  saucy: { name: 'Saucy Stories', price: '$30', buy: '', art: 'saucy', bg: '#86aefc',
-    about: 'A redhead, a brunette, a blonde and one gold frame. The August 1, 1922 cover, printed big on a white T-shirt.',
+  saucy: { name: 'Saucy Stories', price: '$19.99', buy: 'https://shannon-borntrager-shop.fourthwall.com/products/saucy-stories-1922-vintage-magazine-tee', art: 'saucy', bg: '#86aefc',
+    about: 'A redhead, a brunette, a blonde and one gold frame. The August 1, 1922 cover, printed big on the back of a dark T-shirt.',
     alt: 'Saucy Stories magazine cover, August 1, 1922, 20 cents. Three women’s faces in a gold oval frame tied with an orange ribbon.',
     fromTitle: 'Twice a month, 20 cents', from: 'Saucy Stories came out twice a month. These three had the August 1, 1922 issue, and none of them was going to share it quietly.',
     close: [['The redhead', 'saucy', .22, .55, 3.7, '#170c0a'], ['The brunette', 'saucy', .48, .60, 3.9, '#170c0a'], ['The blonde', 'saucy', .77, .56, 3.7, '#170c0a']] },
@@ -40,10 +40,10 @@ function crop(el, name, x, y, z) {
   el.style.backgroundSize = `${z * 100}% auto`;
   el.style.backgroundPosition = `${(x * z - .5) / (z - 1) * 100}% ${(y * h - .5) / (h - 1) * 100}%`;
 }
-const tee = id => `<svg class="tee" viewBox="0 0 600 600" role="img" aria-label="White T-shirt printed with the ${SHIRTS[id].name} cover">
-<path d="M205 32 C240 74 360 74 395 32 L470 58 C515 78 552 150 582 226 L486 270 L462 218 C458 340 462 460 470 572 C360 588 240 588 130 572 C138 460 142 340 138 218 L114 270 L18 226 C48 150 85 78 130 58 Z" fill="#fff" stroke="#000" stroke-width="9" stroke-linejoin="round"/>
-<path d="M205 32 C232 96 368 96 395 32" fill="none" stroke="#000" stroke-width="6"/>
-<path d="M138 218 C140 180 146 150 152 132 M462 218 C460 180 454 150 448 132" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round"/>
+const tee = id => `<svg class="tee" viewBox="0 0 600 600" role="img" aria-label="Back of a dark T-shirt printed with the ${SHIRTS[id].name} cover">
+<path d="M205 32 C250 50 350 50 395 32 L470 58 C515 78 552 150 582 226 L486 270 L462 218 C458 340 462 460 470 572 C360 588 240 588 130 572 C138 460 142 340 138 218 L114 270 L18 226 C48 150 85 78 130 58 Z" fill="#1d1b1c" stroke="#fff" stroke-width="9" stroke-linejoin="round"/>
+<path d="M196 37 C245 66 355 66 404 37" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M138 218 C140 180 146 150 152 132 M462 218 C460 180 454 150 448 132" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
 <image href="${file(SHIRTS[id].art)}" x="163" y="106" width="274" height="365"/></svg>`;
 $$('[data-tee]').forEach(e => e.innerHTML = tee(e.dataset.tee));
 const each = f => Object.entries(SHIRTS).map(([id, d]) => f(id, d)).join('');
